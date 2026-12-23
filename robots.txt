@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jisu1989.github.io/sub-compound-calc/sitemap.xml

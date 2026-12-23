@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscription Waste &amp; 5-Year Compound Cost Calculator — Free</title>
+<meta name="description" content="What if you invested your subscriptions instead? Add your monthly streaming, AI, cloud and gym costs and see the compound opportunity cost over 1, 5, 10 and 20 years. Free, no sign-up, runs 100% in your browser.">
+<meta name="keywords" content="subscription waste calculator, compound cost calculator, subscription calculator, opportunity cost of subscriptions, compound interest calculator, monthly subscription cost, S&amp;P 500 return calculator, what if I invested my subscriptions, recurring expenses calculator">
+<meta name="robots" content="index, follow">
+<meta name="author" content="ProTech">
+<link rel="canonical" href="https://jisu1989.github.io/sub-compound-calc/">
+<meta name="theme-color" content="#070F1C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23070F1C'/%3E%3Cpath d='M14 42l10-11 9 6 16-19' fill='none' stroke='%23E9B44C' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='49' cy='18' r='4.5' fill='%235EEAD4'/%3E%3C/svg%3E">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SubCompound · ProTech">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Subscription Waste &amp; 5-Year Compound Cost Calculator">
+<meta property="og:description" content="See what your subscriptions could become in 10 years if you invested them instead. Free compound opportunity-cost calculator — no sign-up, nothing leaves your browser.">
+<meta property="og:url" content="https://jisu1989.github.io/sub-compound-calc/">
+<meta property="og:image" content="https://jisu1989.github.io/sub-compound-calc/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Subscription Waste &amp; 5-Year Compound Cost Calculator — $45 a month could be $7,789 in 10 years at 7%">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Subscription Waste &amp; 5-Year Compound Cost Calculator">
+<meta name="twitter:description" content="Add your subscriptions and see the 5-, 10- and 20-year compound opportunity cost. Free, no sign-up, 100% in your browser.">
+<meta name="twitter:image" content="https://jisu1989.github.io/sub-compound-calc/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://jisu1989.github.io/sub-compound-calc/#webapp",
+      "name": "Subscription Waste & 5-Year Compound Cost Calculator",
+      "url": "https://jisu1989.github.io/sub-compound-calc/",
+      "description": "A free browser calculator that totals your monthly subscriptions and shows the compound opportunity cost of paying them for 1, 5, 10 or 20 years instead of investing the money at an assumed annual return.",
+      "applicationCategory": "FinanceApplication",
+      "applicationSubCategory": "Compound interest calculator, opportunity cost calculator, subscription cost calculator",
+      "operatingSystem": "Any (Web Browser)",
+      "browserRequirements": "Requires JavaScript and a modern web browser",
+      "inLanguage": "en-US",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Preset chips for common subscriptions (Streaming, Music, AI Tool, Cloud, Gym, Delivery Pass, Gaming, News)",
+        "Add, rename, edit and remove your own monthly subscriptions",
+        "Adjustable assumed annual return from 0% to 12% (default 7%, not a guarantee)",
+        "Compound opportunity cost over 1, 5, 10 and 20 years",
+        "SVG bar chart and growth curve — no external libraries",
+        "10-year reality check in round-trip flights and months of basic living costs",
+        "Copyable result text and shareable URL hash state",
+        "No sign-up, no cookies, no analytics, no network requests"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "ProTech",
+        "url": "https://protech.one/"
+      },
+      "isRelatedTo": [
+        {
+          "@type": "WebApplication",
+          "name": "Free USD Subscription Cost Calculator · Sub Shield Kit",
+          "url": "https://jisu1989.github.io/sub-shield-kit/en.html"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Free Invoice Generator · VAT & 3.3% Withholding Calculator",
+          "url": "https://jisu1989.github.io/invoice-vat-calc/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jisu1989.github.io/sub-compound-calc/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the Subscription Waste Calculator?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is a free browser calculator that adds up your monthly subscriptions and shows what that money could grow to if you invested it instead, at an assumed annual return, over 1, 5, 10 or 20 years. No sign-up, no app, and nothing leaves your browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the compound opportunity cost calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your monthly total is treated as a deposit made at the end of every month into an account earning the annual return you choose, compounded monthly: FV = P × ((1 + r/12)^(12t) − 1) / (r/12), where P is your monthly total, r is the annual return as a decimal and t is the number of years. At 0% the result is simply P × 12 × t. The estimate ignores taxes, fees, inflation and pay raises."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I count on a 7% return?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. 7% is only a default assumption, not a promise or a guarantee. Real investments fluctuate and you can lose money, so try the slider from 0% to 12% and see how the numbers change. Over the long run the S&P 500 has returned roughly 10% a year before inflation (about 7% after inflation), but past performance does not predict future results."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do the flight tickets and months of living costs mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are a simple way to picture the 10-year opportunity cost. The calculator divides it by $500 for a round-trip flight and by $3,000 for a month of basic living costs. Both are illustrative baselines, not price quotes or your own expenses."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the calculator store or send my data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All calculations run in your browser with plain JavaScript. Your subscription list is encoded only in the page URL hash so you can bookmark or share your result, and nothing is sent to a server. There are no accounts, cookies, or analytics scripts on this page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this financial advice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is an educational estimate to help you see the opportunity cost of recurring spending. It is not financial, tax, or investment advice — consider your own situation or talk to a licensed professional before making decisions."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    --bg:#070F1C;
+    --bg-deep:#050B14;
+    --panel:#0C1A2E;
+    --panel-2:#10233C;
+    --line:rgba(148,163,184,.16);
+    --line-strong:rgba(148,163,184,.3);
+    --ink:#EAF1FB;
+    --muted:#9FB0C8;
+    --dim:#7C8FA9;
+    --gold:#E9B44C;
+    --gold-2:#F6CF7A;
+    --gold-ink:#1A1204;
+    --mint:#5EEAD4;
+    --blue:#60A5FA;
+    --blue-2:#4C8EE8;
+    --danger:#FB7185;
+    --ok:#5EEAD4;
+    --radius:20px;
+    --shadow:0 22px 50px rgba(0,0,0,.38);
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Liberation Sans",Arial,"Noto Sans",sans-serif;
+    color:var(--ink);
+    line-height:1.55;
+    background:
+      radial-gradient(900px 520px at 88% -8%, rgba(233,180,76,.14), transparent 62%),
+      radial-gradient(820px 520px at -12% 14%, rgba(96,165,250,.13), transparent 62%),
+      radial-gradient(760px 520px at 55% 112%, rgba(94,234,212,.07), transparent 60%),
+      var(--bg);
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--gold-2)}
+  button{font:inherit}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 16px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  /* ---------- header ---------- */
+  .site-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:10px}
+  .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .brand-mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#13253F,#0A1627);border:1px solid rgba(233,180,76,.4)}
+  .brand-mark svg{width:22px;height:22px}
+  .brand-text{display:flex;flex-direction:column;line-height:1.15}
+  .brand-text strong{font-size:15px;letter-spacing:.01em}
+  .brand-text small{font-size:10.5px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+  .head-badge{font-size:11.5px;font-weight:700;color:var(--gold-2);border:1px solid rgba(233,180,76,.34);background:rgba(233,180,76,.08);padding:5px 10px;border-radius:999px;white-space:nowrap}
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:26px;padding-bottom:22px}
+  .eyebrow{margin:0 0 12px;font-size:12px;font-weight:800;letter-spacing:.09em;color:var(--gold);text-transform:uppercase}
+  .hero h1{margin:0;font-size:clamp(30px,7.6vw,54px);line-height:1.08;letter-spacing:-.025em;font-weight:800;max-width:840px}
+  .hero h1 .grad{background:linear-gradient(100deg,#F6CF7A 0%,#E9B44C 45%,#5EEAD4 110%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{margin:14px 0 0;max-width:660px;color:var(--muted);font-size:clamp(15px,1.9vw,17.5px);line-height:1.6}
+  .trust-row{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0}
+  .trust-row li{font-size:12px;font-weight:600;color:#C9D7EA;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:999px;padding:5px 11px;display:inline-flex;align-items:center;gap:6px}
+  .trust-row li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px rgba(94,234,212,.8)}
+
+  /* ---------- tool grid ---------- */
+  .tool-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+  @media (min-width:980px){
+    .tool-grid{grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:20px}
+  }
+  .panel{background:linear-gradient(180deg,rgba(16,35,60,.88),rgba(11,24,43,.94));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 16px;min-width:0}
+  @media (min-width:640px){.panel{padding:20px}}
+  .step + .step{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+  .step-head{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+  .step-num{width:24px;height:24px;border-radius:8px;background:rgba(233,180,76,.15);color:var(--gold-2);display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+  .step-head h2{margin:0;font-size:15px;letter-spacing:.005em;font-weight:800}
+
+  /* ---------- chips ---------- */
+  .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .chip{position:relative;display:flex;align-items:center;gap:9px;padding:9px 9px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.022);color:var(--ink);cursor:pointer;text-align:left;transition:border-color .15s,background .15s,transform .1s;min-width:0}
+  .chip:hover{border-color:var(--line-strong);background:rgba(255,255,255,.045)}
+  .chip:active{transform:scale(.985)}
+  .chip .ico{width:29px;height:29px;border-radius:9px;display:grid;place-items:center;background:rgba(96,165,250,.13);color:#8FC1FF;flex:none}
+  .chip .ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .chip-info{min-width:0;flex:1;display:flex;flex-direction:column;line-height:1.25}
+  .chip-name{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chip-amt{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .chip .tick{width:18px;height:18px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;flex:none;color:transparent;transition:background .15s,border-color .15s}
+  .chip .tick svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .chip[aria-pressed="true"]{border-color:rgba(233,180,76,.66);background:linear-gradient(180deg,rgba(233,180,76,.17),rgba(233,180,76,.05))}
+  .chip[aria-pressed="true"] .ico{background:rgba(233,180,76,.18);color:var(--gold-2)}
+  .chip[aria-pressed="true"] .tick{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+
+  /* ---------- add form ---------- */
+  .add-form{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.8fr) auto;gap:7px;margin-top:10px}
+  .field{display:flex;align-items:center;gap:3px;height:42px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:rgba(3,10,22,.55);min-width:0}
+  .field:focus-within{border-color:rgba(233,180,76,.7);box-shadow:0 0 0 3px rgba(233,180,76,.12)}
+  .field input{width:100%;min-width:0;background:transparent;border:0;outline:none;color:var(--ink);font:inherit;font-size:14px}
+  .field input::placeholder{color:#5E718B}
+  .field .prefix{color:var(--dim);font-size:13px;font-weight:600}
+  .add-form input[type=number]{-moz-appearance:textfield;appearance:textfield}
+  .add-form input[type=number]::-webkit-outer-spin-button,
+  .add-form input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .btn-add{height:42px;padding:0 15px;border-radius:10px;border:0;background:linear-gradient(180deg,#F6CF7A,#E9B44C);color:var(--gold-ink);font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap;transition:filter .15s}
+  .btn-add:hover{filter:brightness(1.06)}
+  .form-error{margin:8px 0 0;font-size:12.5px;font-weight:600;color:#FFB3C0;background:rgba(251,113,133,.1);border:1px solid rgba(251,113,133,.32);padding:8px 10px;border-radius:9px}
+
+  /* ---------- stack list ---------- */
+  .stack-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:16px 0 8px}
+  .stack-head h3{margin:0;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+  .stack-count{font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .sub-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .sub-row{display:grid;grid-template-columns:minmax(0,1fr) 94px 30px;gap:6px;align-items:center;background:rgba(255,255,255,.028);border:1px solid var(--line);border-radius:10px;padding:4px 5px 4px 10px;min-width:0}
+  .sub-row:focus-within{border-color:rgba(233,180,76,.5)}
+  .sub-name{min-width:0;width:100%;background:transparent;border:0;outline:none;color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;padding:6px 0;text-overflow:ellipsis}
+  .sub-amt-wrap{display:flex;align-items:center;gap:2px;height:34px;padding:0 7px;border-radius:8px;background:rgba(3,10,22,.5);border:1px solid var(--line);min-width:0}
+  .sub-amt-wrap:focus-within{border-color:rgba(233,180,76,.6)}
+  .sub-amt-wrap .prefix{color:var(--dim);font-size:12.5px}
+  .sub-amt{width:100%;min-width:0;background:transparent;border:0;outline:none;color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
+  .sub-amt::-webkit-outer-spin-button,
+  .sub-amt::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .sub-del{width:30px;height:30px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--dim);font-size:19px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+  .sub-del:hover{color:#FFB3C0;background:rgba(251,113,133,.12);border-color:rgba(251,113,133,.28)}
+  .empty-note{margin:10px 0 0;font-size:12.5px;color:var(--dim);border:1px dashed var(--line-strong);border-radius:10px;padding:12px;text-align:center}
+
+  /* ---------- rate slider ---------- */
+  .rate-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px}
+  .rate-row label{font-size:13px;font-weight:600;color:#C9D7EA}
+  .rate-out{font-size:27px;font-weight:800;color:var(--gold-2);letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;margin:0;background:transparent;cursor:pointer;display:block}
+  input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--gold) 0%,var(--gold) var(--fill,58.3%),rgba(148,163,184,.22) var(--fill,58.3%),rgba(148,163,184,.22) 100%)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--gold-2);border:3px solid #0B182A;margin-top:-7px;box-shadow:0 2px 10px rgba(233,180,76,.5)}
+  input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:rgba(148,163,184,.22)}
+  input[type=range]::-moz-range-progress{height:8px;border-radius:99px;background:var(--gold)}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--gold-2);border:3px solid #0B182A;box-shadow:0 2px 10px rgba(233,180,76,.5)}
+  .ticks{display:flex;justify-content:space-between;font-size:10.5px;color:var(--dim);margin-top:-2px;font-variant-numeric:tabular-nums}
+  .disclaimer{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:rgba(233,180,76,.075);border:1px solid rgba(233,180,76,.24);font-size:12px;line-height:1.55;color:#D9C79F}
+  .disclaimer strong{color:var(--gold-2)}
+  .disclaimer .disc-ico{display:inline-block;margin-right:4px;font-weight:800;color:var(--gold)}
+
+  /* ---------- years segmented ---------- */
+  .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;background:rgba(3,10,22,.55);border:1px solid var(--line);border-radius:12px;padding:4px}
+  .seg-btn{height:38px;border-radius:9px;border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;transition:background .15s,color .15s;white-space:nowrap}
+  .seg-btn:hover{color:var(--ink)}
+  .seg-btn[aria-pressed="true"]{background:linear-gradient(180deg,#F6CF7A,#E9B44C);color:var(--gold-ink)}
+
+  /* ---------- results ---------- */
+  .results{padding:16px}
+  @media (min-width:640px){.results{padding:20px}}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .stat{background:rgba(3,10,22,.45);border:1px solid var(--line);border-radius:12px;padding:10px 10px 9px;min-width:0}
+  .stat span{display:block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stat strong{display:block;margin-top:2px;font-size:clamp(18px,4.9vw,24px);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.2}
+  .stat strong.is-long{font-size:clamp(13px,3.4vw,18px);letter-spacing:-.03em}
+
+  .hero-result{position:relative;overflow:hidden;margin-top:12px;padding:16px 14px 15px;border-radius:16px;border:1px solid rgba(233,180,76,.36);background:linear-gradient(140deg,rgba(233,180,76,.17),rgba(233,180,76,.04) 46%,rgba(96,165,250,.1));min-width:0}
+  @media (min-width:640px){.hero-result{padding:20px 20px 18px}}
+  .hero-result::after{content:"";position:absolute;right:-70px;top:-90px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(233,180,76,.22),transparent 68%);pointer-events:none}
+  .hero-kicker{margin:0;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2)}
+  .hero-value{margin:8px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;line-height:1;letter-spacing:-.03em;font-weight:800}
+  .hero-value #hero-fv{font-size:clamp(42px,10.5vw,64px);color:var(--gold-2);font-variant-numeric:tabular-nums;text-shadow:0 4px 30px rgba(233,180,76,.25)}
+  .hero-value #hero-fv.is-long{font-size:clamp(26px,7.6vw,46px)}
+  .hero-in{font-size:clamp(16px,2.4vw,21px);font-weight:700;color:var(--ink);letter-spacing:-.01em}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;position:relative;z-index:1}
+  .pill{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line);background:rgba(3,10,22,.42);color:var(--muted);white-space:nowrap}
+  .pill b{font-weight:800;font-variant-numeric:tabular-nums}
+  .pill.blue b{color:#A6CEFF}
+  .pill.gold b{color:var(--gold-2)}
+  .hero-result.is-empty .hero-value #hero-fv{color:var(--muted)}
+  .equiv{position:relative;z-index:1;margin:12px 0 0;font-size:13px;line-height:1.55;color:#D3E0F1}
+  .equiv-tag{display:inline-block;margin-right:6px;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);background:rgba(233,180,76,.12);border:1px solid rgba(233,180,76,.3);border-radius:6px;padding:2px 6px;vertical-align:1px}
+
+  .milestones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+  .ms{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:10px 10px 9px;border-radius:12px;border:1px solid var(--line);background:rgba(3,10,22,.45);color:var(--ink);cursor:pointer;text-align:left;min-width:0;transition:border-color .15s,background .15s}
+  .ms:hover{border-color:var(--line-strong)}
+  .ms.is-active{border-color:rgba(233,180,76,.72);background:linear-gradient(180deg,rgba(233,180,76,.15),rgba(233,180,76,.03))}
+  .ms-y{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+  .ms.is-active .ms-y{color:var(--gold-2)}
+  .ms-v{font-size:clamp(17px,4.4vw,22px);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.25;white-space:nowrap}
+  .ms-v.is-long{font-size:clamp(12px,3.1vw,15px);letter-spacing:-.03em}
+  .ms-s{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+  /* ---------- charts ---------- */
+  .chart-card{margin-top:12px;padding:12px 12px 8px;border-radius:14px;border:1px solid var(--line);background:rgba(3,10,22,.36);min-width:0}
+  .chart-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin-bottom:2px}
+  .chart-head h3{margin:0;font-size:12.5px;font-weight:800;letter-spacing:.01em;color:#D8E4F5}
+  .legend{display:flex;gap:10px;font-size:10.5px;color:var(--muted);white-space:nowrap}
+  .legend span{display:inline-flex;align-items:center;gap:4px}
+  .sw{display:inline-block;width:9px;height:9px;border-radius:3px}
+  .sw-blue{background:var(--blue-2)}
+  .sw-gold{background:var(--gold)}
+  .sw-mint{background:var(--mint)}
+  .chart-svg{width:100%;min-width:0}
+  .chart-svg svg{display:block;width:100%;height:auto}
+
+  /* ---------- share ---------- */
+  .share-card{margin-top:12px;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(3,10,22,.36);min-width:0}
+  .share-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+  .share-head h3{margin:0;font-size:12.5px;font-weight:800;color:#D8E4F5}
+  .share-actions{display:flex;flex-wrap:wrap;gap:7px}
+  .btn{height:36px;padding:0 13px;border-radius:9px;font-size:12.5px;font-weight:800;cursor:pointer;border:1px solid transparent;white-space:nowrap;transition:filter .15s,border-color .15s,background .15s}
+  .btn-gold{background:linear-gradient(180deg,#F6CF7A,#E9B44C);color:var(--gold-ink)}
+  .btn-gold:hover{filter:brightness(1.06)}
+  .btn-ghost{background:rgba(255,255,255,.03);border-color:var(--line-strong);color:var(--ink)}
+  .btn-ghost:hover{border-color:rgba(233,180,76,.55);background:rgba(233,180,76,.08)}
+  #share-preview{margin:10px 0 0;padding:10px 11px;border-radius:10px;border:1px dashed var(--line-strong);background:rgba(0,0,0,.24);color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:11.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+  #copy-status{margin:8px 0 0;min-height:16px;font-size:12px;font-weight:600;color:var(--ok)}
+  #copy-status.is-error{color:#FFB3C0}
+
+  /* ---------- lower sections ---------- */
+  .section{margin-top:40px}
+  .section h2{margin:0 0 8px;font-size:clamp(22px,3.4vw,30px);letter-spacing:-.02em;line-height:1.2;font-weight:800}
+  .section-lede{margin:0 0 16px;color:var(--muted);font-size:14.5px;max-width:680px}
+  .math-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+  .mini{border:1px solid var(--line);border-radius:14px;background:rgba(12,26,46,.6);padding:14px}
+  .mini h3{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+  .mini p{margin:0;font-size:13px;color:var(--muted);line-height:1.6}
+  .formula{display:block;margin:2px 0 7px;padding:8px 10px;border-radius:8px;background:rgba(0,0,0,.28);border:1px solid var(--line);color:#D8E4F5;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:12px;overflow-wrap:anywhere}
+  .mini ul{margin:0;padding-left:17px;font-size:13px;color:var(--muted);line-height:1.6}
+
+  .faq{margin-top:14px;display:flex;flex-direction:column;gap:8px;max-width:860px}
+  .faq-item{border:1px solid var(--line);border-radius:12px;background:rgba(12,26,46,.6);overflow:hidden}
+  .faq-item summary{cursor:pointer;padding:13px 42px 13px 14px;font-size:14px;font-weight:700;position:relative;list-style:none}
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary::after{content:"+";position:absolute;right:15px;top:50%;transform:translateY(-50%);font-size:19px;font-weight:500;color:var(--gold);line-height:1}
+  .faq-item[open] summary::after{content:"−"}
+  .faq-item p{margin:0;padding:0 14px 14px;color:var(--muted);font-size:13px;line-height:1.65}
+
+  /* ---------- CTA ---------- */
+  .cta-wrap{margin-top:42px;padding:22px 16px;border-radius:24px;border:1px solid rgba(233,180,76,.28);background:linear-gradient(155deg,rgba(233,180,76,.11),rgba(11,24,43,.78) 52%)}
+  @media (min-width:640px){.cta-wrap{padding:30px 28px}}
+  .cta-eyebrow{margin:0 0 8px;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
+  .cta-wrap h2{margin:0;font-size:clamp(22px,3.4vw,30px);letter-spacing:-.02em;line-height:1.2;font-weight:800}
+  .cta-lede{margin:10px 0 18px;color:var(--muted);font-size:14px;line-height:1.6;max-width:640px}
+  .cta-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  @media (min-width:860px){.cta-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .cta-card{display:flex;flex-direction:column;gap:5px;padding:16px 15px;border-radius:16px;border:1px solid var(--line);background:rgba(4,12,23,.55);text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s,background .15s;min-width:0}
+  .cta-card:hover{border-color:rgba(233,180,76,.65);background:rgba(233,180,76,.07);transform:translateY(-1px)}
+  .cta-tag{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2)}
+  .cta-card strong{font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+  .cta-desc{font-size:12.5px;color:var(--muted);line-height:1.55;flex:1}
+  .cta-link{font-size:12.5px;font-weight:800;color:var(--gold);margin-top:4px}
+  .cta-hub .cta-tag{color:var(--mint)}
+  .cta-hub .cta-link{color:var(--mint)}
+  .cta-foot{margin:12px 0 0;font-size:11.5px;color:var(--dim);line-height:1.55}
+
+  /* ---------- footer ---------- */
+  .site-foot{margin-top:44px;border-top:1px solid var(--line);padding:20px 0 44px;color:var(--dim);font-size:12px}
+  .foot-row{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:center}
+  .foot-row a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+  .foot-note{margin:12px 0 0;line-height:1.65;max-width:860px}
+  @media (max-width:600px){
+    .hero{padding-top:18px}
+    .site-head{padding-top:14px}
+    .cta-wrap{margin-top:34px}
+    .section{margin-top:34px}
+  }
+  @media (max-width:480px){
+    .stat{padding:9px 8px 8px}
+    .stat span{font-size:9.5px;letter-spacing:.025em}
+    .ms{padding:9px 8px 8px}
+    .ms-s{font-size:10.5px}
+  }
+</style>
+</head>
+<body>
+
+<!-- Inline SVG icon sprite (no external assets) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M4 17l4.5-5 4 2.6L19 7.5" fill="none" stroke="#E9B44C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="7.5" r="2.2" fill="#5EEAD4"/></symbol>
+    <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2.8" y="4.8" width="18.4" height="12.6" rx="2.8"/><path d="M8.5 20.5h7M10.2 8.6l4.4 2.5-4.4 2.5z"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17.5V6l10-2v11.5"/><circle cx="6.6" cy="17.6" r="2.4"/><circle cx="16.6" cy="15.6" r="2.4"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3.5l1.9 5.3 5.3 1.9-5.3 1.9L11 17.9l-1.9-5.3L3.8 10.7l5.3-1.9z"/><path d="M18.5 15.2l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.2 18.2h9.6a4 4 0 0 0 .7-7.94A6 6 0 0 0 6.3 11.4a3.5 3.5 0 0 0 .9 6.8z"/></symbol>
+    <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M4 9.5v5M7 7v10M17 7v10M20 9.5v5M7 12h10"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.8 8.2h12.4l1 11.3H4.8z"/><path d="M9 8.2V6.4a3 3 0 0 1 6 0v1.8"/></symbol>
+    <symbol id="i-game" viewBox="0 0 24 24"><rect x="2.5" y="7.2" width="19" height="10.6" rx="5.2"/><path d="M8 10.3v3.4M6.3 12h3.4"/><circle cx="15.6" cy="11" r=".9" fill="currentColor" stroke="none"/><circle cx="17.8" cy="13.2" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-news" viewBox="0 0 24 24"><rect x="3.6" y="4.6" width="16.8" height="14.8" rx="2.4"/><path d="M7.6 9h8.8M7.6 12.4h8.8M7.6 15.8h5.2"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M3 13l18-7-4.5 13-3.7-4.4L9 17.6l-.4-4.1z"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-head wrap">
+  <a class="brand" href="#top" aria-label="SubCompound — back to top">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-logo"></use></svg></span>
+    <span class="brand-text"><strong>SubCompound</strong><small>by ProTech</small></span>
+  </a>
+  <span class="head-badge">Free · No sign-up</span>
+</header>
+
+<main id="top">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <p class="eyebrow">Subscription Waste &amp; 5-Year Compound Cost Calculator</p>
+    <h1 id="hero-title">What your subscriptions <span class="grad">really cost you</span> — now and in 10 years.</h1>
+    <p class="lede">Add what you pay each month and see what it could grow to if you invested it instead. A 5-second look at your subscription waste, with the 5-, 10- and 20-year compound opportunity cost.</p>
+    <ul class="trust-row" aria-label="Highlights">
+      <li>No sign-up</li>
+      <li>100% in your browser</li>
+      <li>No tracking scripts</li>
+    </ul>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-grid">
+
+      <!-- ================= INPUTS ================= -->
+      <section class="panel controls" aria-label="Your subscriptions and assumptions">
+        <div class="step">
+          <div class="step-head"><span class="step-num" aria-hidden="true">1</span><h2>Pick your subscriptions</h2></div>
+          <div class="chips" id="preset-chips" role="group" aria-label="Quick-add subscription presets"></div>
+
+          <form class="add-form" id="add-form" novalidate autocomplete="off">
+            <label class="field">
+              <span class="sr-only">Subscription name</span>
+              <input type="text" id="add-name" name="name" maxlength="40" placeholder="Name (e.g. Netflix)" autocomplete="off">
+            </label>
+            <label class="field">
+              <span class="prefix" aria-hidden="true">$</span>
+              <span class="sr-only">Monthly cost in US dollars</span>
+              <input type="number" id="add-amount" name="amount" inputmode="decimal" min="0" step="0.01" placeholder="0.00" autocomplete="off">
+            </label>
+            <button type="submit" class="btn-add" id="add-btn">Add</button>
+          </form>
+          <p class="form-error" id="add-error" role="alert" hidden></p>
+
+          <div class="stack-head">
+            <h3>Your stack</h3>
+            <span class="stack-count" id="item-count">3 items</span>
+          </div>
+          <ul class="sub-list" id="sub-list" aria-label="Your subscriptions"></ul>
+          <p class="empty-note" id="list-empty" hidden>No subscriptions yet — tap a preset above or add your own.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="step-num" aria-hidden="true">2</span><h2>Assumed return</h2></div>
+          <div class="rate-row">
+            <label for="rate">Average annual return</label>
+            <output class="rate-out" id="rate-out" for="rate">7%</output>
+          </div>
+          <input type="range" id="rate" name="rate" min="0" max="12" step="0.1" value="7" aria-describedby="rate-disclaimer">
+          <div class="ticks" aria-hidden="true"><span>0%</span><span>3%</span><span>6%</span><span>9%</span><span>12%</span></div>
+          <p class="disclaimer" id="rate-disclaimer"><span class="disc-ico" aria-hidden="true">!</span><strong>7% is an assumption, not a guarantee.</strong> Real returns vary and you can lose money. This is an educational estimate, not financial advice.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="step-num" aria-hidden="true">3</span><h2>Time horizon</h2></div>
+          <div class="seg" id="years-seg" role="group" aria-label="Time horizon in years">
+            <button type="button" class="seg-btn" data-years="1" aria-pressed="false">1 year</button>
+            <button type="button" class="seg-btn" data-years="5" aria-pressed="false">5 years</button>
+            <button type="button" class="seg-btn" data-years="10" aria-pressed="false">10 years</button>
+            <button type="button" class="seg-btn" data-years="20" aria-pressed="false">20 years</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= RESULTS ================= -->
+      <section class="panel results" aria-label="Your results">
+        <div class="stats" aria-live="off">
+          <div class="stat"><span>Monthly</span><strong id="out-monthly">$45</strong></div>
+          <div class="stat"><span>Annual</span><strong id="out-annual">$540</strong></div>
+          <div class="stat"><span id="out-contrib-label">10-year spend</span><strong id="out-contrib">$5,400</strong></div>
+        </div>
+
+        <div class="hero-result" id="hero-result">
+          <p class="hero-kicker">If you invested it instead at <span id="hero-rate">7%</span> a year</p>
+          <p class="hero-value"><span id="hero-fv">$7,789</span><span class="hero-in">in <span id="hero-years">10</span> years</span></p>
+          <div class="hero-meta">
+            <span class="pill blue">You put in <b id="hero-contrib">$5,400</b></span>
+            <span class="pill gold">Compound growth <b id="hero-growth">+$2,389</b></span>
+          </div>
+          <p class="equiv" id="equiv-line"></p>
+        </div>
+
+        <div class="milestones" id="milestones" role="group" aria-label="Compound opportunity cost at 5, 10 and 20 years">
+          <button type="button" class="ms" data-years="5" aria-pressed="false">
+            <span class="ms-y">5 years</span>
+            <strong class="ms-v" id="ms-5-fv">$3,222</strong>
+            <span class="ms-s" id="ms-5-sub">put in $2,700</span>
+          </button>
+          <button type="button" class="ms is-active" data-years="10" aria-pressed="true">
+            <span class="ms-y">10 years</span>
+            <strong class="ms-v" id="ms-10-fv">$7,789</strong>
+            <span class="ms-s" id="ms-10-sub">put in $5,400</span>
+          </button>
+          <button type="button" class="ms" data-years="20" aria-pressed="false">
+            <span class="ms-y">20 years</span>
+            <strong class="ms-v" id="ms-20-fv">$23,442</strong>
+            <span class="ms-s" id="ms-20-sub">put in $10,800</span>
+          </button>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-head">
+            <h3>Could be worth vs. what you pay</h3>
+            <div class="legend" aria-hidden="true"><span><i class="sw sw-blue"></i>You put in</span><span><i class="sw sw-gold"></i>Growth</span></div>
+          </div>
+          <div id="bar-chart" class="chart-svg" role="img" aria-label="Bar chart comparing contributions and compound growth at 5, 10 and 20 years"></div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-head">
+            <h3>Growth curve over 20 years</h3>
+            <div class="legend" aria-hidden="true"><span><i class="sw sw-blue"></i>You put in</span><span><i class="sw sw-mint"></i>Invested value</span></div>
+          </div>
+          <div id="curve-chart" class="chart-svg" role="img" aria-label="Line chart of invested value versus your contributions over 20 years"></div>
+        </div>
+
+        <div class="share-card">
+          <div class="share-head">
+            <h3>Share your result</h3>
+            <div class="share-actions">
+              <button type="button" class="btn btn-gold" id="copy-result">Copy result</button>
+              <button type="button" class="btn btn-ghost" id="copy-link">Copy link</button>
+            </div>
+          </div>
+          <pre id="share-preview" aria-label="Shareable result text"></pre>
+          <p id="copy-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= HOW THE MATH WORKS ================= -->
+    <section class="section" id="math" aria-labelledby="math-title">
+      <h2 id="math-title">The math — no black box</h2>
+      <p class="section-lede">Everything on this page runs locally with a handful of lines of JavaScript. Here is exactly what the number means.</p>
+      <div class="math-grid">
+        <div class="mini">
+          <h3>The formula</h3>
+          <code class="formula">FV = P × ((1 + r/12)^(12t) − 1) ÷ (r/12)</code>
+          <p>P is your monthly total, r is the assumed annual return as a decimal and t is the number of years. Each deposit is made at the end of the month. At 0% the result is simply P × 12 × t.</p>
+        </div>
+        <div class="mini">
+          <h3>What's not included</h3>
+          <p>No taxes, fund fees, inflation, pay raises or price changes on your subscriptions. The model is a steady monthly amount at a constant return — real life is messier, which is why the number is an illustration.</p>
+        </div>
+        <div class="mini">
+          <h3>The reality-check baselines</h3>
+          <ul>
+            <li>$500 for one round-trip flight</li>
+            <li>$3,000 for one month of basic living costs</li>
+            <li>The 10-year value is divided by these to get the flights and months shown above.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <div class="faq">
+        <details class="faq-item">
+          <summary>What is the Subscription Waste Calculator?</summary>
+          <p>It is a free browser calculator that adds up your monthly subscriptions and shows what that money could grow to if you invested it instead, at an assumed annual return, over 1, 5, 10 or 20 years. No sign-up, no app, and nothing leaves your browser.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How is the compound opportunity cost calculated?</summary>
+          <p>Your monthly total is treated as a deposit made at the end of every month into an account earning the annual return you choose, compounded monthly: FV = P × ((1 + r/12)^(12t) − 1) / (r/12), where P is your monthly total, r is the annual return as a decimal and t is the number of years. At 0% the result is simply P × 12 × t. The estimate ignores taxes, fees, inflation and pay raises.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I count on a 7% return?</summary>
+          <p>No. 7% is only a default assumption, not a promise or a guarantee. Real investments fluctuate and you can lose money, so try the slider from 0% to 12% and see how the numbers change. Over the long run the S&amp;P 500 has returned roughly 10% a year before inflation (about 7% after inflation), but past performance does not predict future results.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What do the flight tickets and months of living costs mean?</summary>
+          <p>They are a simple way to picture the 10-year opportunity cost. The calculator divides it by $500 for a round-trip flight and by $3,000 for a month of basic living costs. Both are illustrative baselines, not price quotes or your own expenses.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does the calculator store or send my data?</summary>
+          <p>No. All calculations run in your browser with plain JavaScript. Your subscription list is encoded only in the page URL hash so you can bookmark or share your result, and nothing is sent to a server. There are no accounts, cookies, or analytics scripts on this page.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is this financial advice?</summary>
+          <p>No. It is an educational estimate to help you see the opportunity cost of recurring spending. It is not financial, tax, or investment advice — consider your own situation or talk to a licensed professional before making decisions.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="cta-wrap" id="kits" aria-labelledby="cta-title">
+      <p class="cta-eyebrow">The free part stays free</p>
+      <h2 id="cta-title">Want to plug the rest of the leaks?</h2>
+      <p class="cta-lede">The calculator above is free forever. If you want a done-for-you system, these are my own paid templates from ProTech — one-time purchases, not subscriptions.</p>
+      <div class="cta-grid">
+        <a class="cta-card" href="https://jisuoh.gumroad.com/l/money-shield-bundle?utm_source=sub-compound-calc&amp;utm_medium=referral&amp;utm_campaign=free_tool_3" target="_blank" rel="noopener">
+          <span class="cta-tag">Paid kit · $15</span>
+          <strong>All-in-One Money Shield Bundle</strong>
+          <span class="cta-desc">Two Google Sheets &amp; Excel kits: SubShield for tracking subscriptions + Cashflow &amp; Goal Shield for your emergency fund and goals.</span>
+          <span class="cta-link">See the bundle →</span>
+        </a>
+        <a class="cta-card" href="https://jisuoh.gumroad.com/l/2027-reset-full-bundle?utm_source=sub-compound-calc&amp;utm_medium=referral&amp;utm_campaign=free_tool_3" target="_blank" rel="noopener">
+          <span class="cta-tag">Paid bundle · $19</span>
+          <strong>2027 Reset Full Bundle</strong>
+          <span class="cta-desc">Three kits in one: SubShield + Cashflow &amp; Goal Shield + 2027 New Year Reset Kit (goals, habits, 12-month budget).</span>
+          <span class="cta-link">Get all three →</span>
+        </a>
+        <a class="cta-card cta-hub" href="https://jisu1989.github.io/sub-shield-kit/hub.html" target="_blank" rel="noopener">
+          <span class="cta-tag">Free · Link hub</span>
+          <strong>ProTech Bio Hub</strong>
+          <span class="cta-desc">Every free tool and paid kit from ProTech in one place — calculators, spreadsheets, and more.</span>
+          <span class="cta-link">Open the hub →</span>
+        </a>
+      </div>
+      <p class="cta-foot">Affiliate-free and honest: these are my own products, and the free calculator does not send you anywhere automatically. Purchases are handled by Gumroad.</p>
+    </section>
+
+    <footer class="site-foot">
+      <div class="foot-row">
+        <span>© 2026 ProTech · <a href="https://protech.one/" target="_blank" rel="noopener">protech.one</a></span>
+        <span>No accounts · No cookies · No analytics scripts</span>
+      </div>
+      <p class="foot-note">Educational estimates only — not financial, tax or investment advice. Investment returns are not a guarantee and you can lose money. All calculations run locally in your browser; your subscription list is stored only in this page's URL so you can share or bookmark it.</p>
+    </footer>
+  </div>
+</main>
+
+<noscript>
+  <div class="wrap" style="padding-bottom:30px">
+    <p class="empty-note">This calculator needs JavaScript. Everything runs locally in your browser — no data is sent anywhere.</p>
+  </div>
+</noscript>
+
+<script src="calc-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
